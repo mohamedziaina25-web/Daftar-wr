@@ -3,20 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دفتر متابعة حفظ القرآن الكريم</title>
+    <title>لوحة حافظة القرآن التفاعلية</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #fdf8f6;
-            --card-bg: #ffffff;
-            --primary: #b56576;
-            --primary-light: #f4e4e7;
-            --secondary: #d4a373;
-            --success: #52796f;
-            --success-bg: #e6f0ec;
-            --text-dark: #3d2c2e;
-            --text-muted: #8a7577;
-            --border: #eddcd9;
+            --bg: #faf6f2;
+            --card: #ffffff;
+            --gold: #c59b27;
+            --gold-light: #fbf3dc;
+            --emerald: #2d6a4f;
+            --emerald-bg: #e7f3ed;
+            --ink: #2f241d;
+            --muted: #7c6b60;
+            --border: #e8ddd0;
         }
 
         * {
@@ -27,380 +26,247 @@
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-dark);
-            padding-bottom: 80px;
-            line-height: 1.6;
+            background: var(--bg);
+            color: var(--ink);
+            padding: 16px 12px 60px;
+            line-height: 1.5;
         }
 
-        /* الغلاف العلوي */
-        .header {
-            background: linear-gradient(135deg, var(--primary), #9b4d5e);
-            color: white;
-            padding: 25px 20px;
-            border-bottom-left-radius: 28px;
-            border-bottom-right-radius: 28px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(181, 101, 118, 0.2);
-        }
-
-        .header h1 {
-            font-family: 'Amiri', serif;
-            font-size: 1.9rem;
-            margin-bottom: 5px;
-        }
-
-        .student-name-box {
-            margin-top: 10px;
-            display: inline-flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.18);
-            padding: 5px 15px;
-            border-radius: 20px;
-        }
-
-        .student-name-box input {
-            background: transparent;
-            border: none;
-            color: white;
-            font-weight: bold;
-            text-align: center;
-            font-size: 0.95rem;
-            outline: none;
-            width: 160px;
-        }
-
-        .student-name-box input::placeholder {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .container {
-            max-width: 600px;
+        .wrapper {
+            max-width: 640px;
             margin: 0 auto;
-            padding: 15px;
         }
 
-        /* بطاقة الإنجاز */
-        .progress-card {
-            background: var(--card-bg);
-            border-radius: 18px;
-            padding: 18px;
-            margin-top: -20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        .top-box {
+            background: var(--card);
             border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(47, 36, 29, 0.05);
         }
 
-        .progress-header {
+        .top-box h1 {
+            font-family: 'Amiri', serif;
+            font-size: 1.65rem;
+            color: var(--emerald);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .controls-row input {
+            flex: 1;
+            min-width: 180px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.92rem;
+            background: #fffdfb;
+            outline: none;
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b08619);
+            color: #fff;
+        }
+
+        .btn-green {
+            background: var(--emerald);
+            color: #fff;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .progress-wrap {
+            margin-top: 12px;
+        }
+
+        .progress-meta {
             display: flex;
             justify-content: space-between;
+            font-size: 0.86rem;
             font-weight: 700;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
+            margin-bottom: 6px;
         }
 
-        .progress-bar-bg {
-            width: 100%;
-            height: 12px;
-            background: var(--primary-light);
-            border-radius: 10px;
+        .bar-bg {
+            height: 11px;
+            background: var(--gold-light);
+            border-radius: 99px;
             overflow: hidden;
+            border: 1px solid #ebd79c;
         }
 
-        .progress-bar-fill {
+        .bar-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 10px;
-            transition: width 0.4s ease;
+            background: linear-gradient(90deg, var(--gold), var(--emerald));
+            transition: width 0.35s ease;
         }
 
-        /* أزرار التنقل بين الأقسام */
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin: 18px 0;
+        /* اللوحة التفاعلية */
+        .plaque {
+            background: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
+            border: 2px solid var(--gold);
+            border-radius: 24px;
+            padding: 18px 12px;
+            box-shadow: 0 8px 24px rgba(197, 155, 39, 0.14);
         }
 
-        .tab-btn {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-dark);
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: 0.2s;
+        .basmala {
+            font-family: 'Amiri', serif;
+            text-align: center;
+            font-size: 1.35rem;
+            color: var(--ink);
+            margin-bottom: 4px;
         }
 
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+        .dua-banner {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 14px;
         }
 
-        .section {
-            display: none;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        /* بطاقات المحتوى */
-        .card {
-            background: var(--card-bg);
-            border-radius: 18px;
-            padding: 18px;
-            margin-bottom: 15px;
-            border: 1px solid var(--border);
-        }
-
-        .card-title {
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 12px;
-            font-size: 1.05rem;
-            border-bottom: 1px dashed var(--border);
-            padding-bottom: 8px;
-        }
-
-        /* نموذج تسجيل الورد */
-        .form-grid {
+        .puzzle-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+            gap: 7px;
         }
 
-        .form-group {
+        .piece {
+            position: relative;
+            background: #ffffff;
+            border: 1.5px dashed #cbb374;
+            border-radius: 12px 4px 12px 4px;
+            padding: 8px 4px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease;
+            min-height: 52px;
             display: flex;
             flex-direction: column;
-        }
-
-        .form-group.full {
-            grid-column: span 2;
-        }
-
-        label {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        input, select {
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 0.9rem;
-            background: #fffafa;
-            color: var(--text-dark);
-            outline: none;
-        }
-
-        .btn-main {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        .btn-share {
-            width: 100%;
-            padding: 11px;
-            background: var(--success);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-top: 10px;
-            cursor: pointer;
-        }
-
-        /* جدول السجل */
-        .log-item {
-            background: #fffafa;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
         }
 
-        .log-badge {
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            background: var(--primary-light);
-            color: var(--primary);
+        .piece:active {
+            transform: scale(0.95);
         }
 
-        .log-badge.rev {
-            background: #fdf3e7;
-            color: #b07d48;
+        .piece .num {
+            font-size: 0.68rem;
+            color: var(--muted);
+            line-height: 1;
+            margin-bottom: 2px;
         }
 
-        .delete-btn {
-            background: none;
-            border: none;
-            color: #c96a6a;
-            font-size: 1.1rem;
-            cursor: pointer;
-            padding: 5px;
+        .piece .name {
+            font-family: 'Amiri', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
         }
 
-        /* شبكة السور */
-        .surah-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+        .piece.placed {
+            background: linear-gradient(145deg, #fff3cc, #f2d67c);
+            border: 1.5px solid var(--gold);
+            box-shadow: 0 3px 8px rgba(197, 155, 39, 0.25);
+            transform: translateY(-1px);
         }
 
-        .surah-item {
-            padding: 10px 5px;
+        .piece.placed .name {
+            color: var(--emerald);
+        }
+
+        .nameplate {
+            margin-top: 16px;
+            background: linear-gradient(135deg, #e8c55a, #c59b27, #e8c55a);
+            color: #23190d;
+            border-radius: 14px;
+            padding: 10px 14px;
             text-align: center;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            background: #fff;
-            transition: 0.2s;
-            user-select: none;
-        }
-
-        .surah-item.done {
-            background: var(--success-bg);
-            border-color: var(--success);
-            color: var(--success);
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
             font-weight: 700;
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.6), 0 4px 10px rgba(0,0,0,0.08);
         }
 
-        /* الأذكار */
-        .dhikr-box {
-            background: #fffafa;
-            border-right: 4px solid var(--secondary);
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 10px;
+        .complete-msg {
+            display: none;
+            margin-top: 12px;
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald);
+            color: var(--emerald);
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
             font-size: 0.9rem;
-        }
-
-        .dhikr-title {
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 4px;
         }
     </style>
 </head>
 <body>
+    <div class="wrapper">
+        <div class="top-box">
+            <h1>لوحة حافظة القرآن التفاعلية</h1>
+            <p class="subtitle">اضغطي على كل سورة لتركيب قطعتها في اللوحة عند إتمام حفظها</p>
 
-    <div class="header">
-        <h1>رفيق القرآن</h1>
-        <p style="font-size: 0.85rem; opacity: 0.9;">دفتر متابعة الحفظ والمراجعة اليومي</p>
-        <div class="student-name-box">
-            <span>الطالبة: </span>
-            <input type="text" id="studentName" placeholder="اكتبي اسمك هنا..." oninput="saveName()">
-        </div>
-    </div>
-
-    <div class="container">
-        <!-- بطاقة التقدم -->
-        <div class="progress-card">
-            <div class="progress-header">
-                <span>نسبة ختم الحفظ</span>
-                <span id="progressText">0 / 114 سورة (0%)</span>
+            <div class="controls-row">
+                <input type="text" id="recipientName" placeholder="اكتبي اسم الحافظة هنا..." oninput="saveData()">
+                <button class="btn btn-gold" onclick="resetBoard()">إعادة ضبط</button>
             </div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
-            </div>
-        </div>
 
-        <!-- التبويبات -->
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('daily', this)">الورد اليومي</button>
-            <button class="tab-btn" onclick="switchTab('surahs', this)">خريطة السور</button>
-            <button class="tab-btn" onclick="switchTab('adhkar', this)">أذكار وتحفيز</button>
-        </div>
-
-        <!-- القسم 1: الورد اليومي -->
-        <div id="daily" class="section active">
-            <div class="card">
-                <div class="card-title">تسجيل ورد جديد</div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>نوع الورد</label>
-                        <select id="logType">
-                            <option value="حفظ جديد">حفظ جديد</option>
-                            <option value="مراجعة">مراجعة</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>السورة</label>
-                        <select id="logSurah"></select>
-                    </div>
-                    <div class="form-group">
-                        <label>من آية</label>
-                        <input type="number" id="fromAyah" placeholder="1" min="1">
-                    </div>
-                    <div class="form-group">
-                        <label>إلى آية</label>
-                        <input type="number" id="toAyah" placeholder="10" min="1">
-                    </div>
-                    <div class="form-group full">
-                        <label>التقدير / الملاحظة</label>
-                        <select id="logGrade">
-                            <option value="ممتاز (متقن)">ممتاز (متقن)</option>
-                            <option value="جيد جداً">جيد جداً</option>
-                            <option value="يحتاج تثبيت">يحتاج تثبيت</option>
-                        </select>
-                    </div>
+            <div class="progress-wrap">
+                <div class="progress-meta">
+                    <span>السور المكتملة</span>
+                    <span id="counterText">0 / 114 (0%)</span>
                 </div>
-                <button class="btn-main" onclick="addLog()">حفظ في الدفتر</button>
-                <button class="btn-share" onclick="copyReport()">نسخ التقرير لإرساله للمعلمة</button>
+                <div class="bar-bg">
+                    <div class="bar-fill" id="barFill"></div>
+                </div>
             </div>
 
-            <div class="card">
-                <div class="card-title">سجل المتابعة</div>
-                <div id="logsList"></div>
-            </div>
+            <button class="btn btn-green" onclick="shareSummary()">نسخ ملخص الإنجاز</button>
         </div>
 
-        <!-- القسم 2: خريطة السور -->
-        <div id="surahs" class="section">
-            <div class="card">
-                <div class="card-title">اضغطي على السورة عند إتمام حفظها</div>
-                <div class="surah-grid" id="surahGrid"></div>
-            </div>
-        </div>
+        <div class="plaque">
+            <div class="basmala">بسم الله الرحمن الرحيم</div>
+            <div class="dua-banner">اللهم اجمع القرآن في صدرها كما اجتمعت السور في اللوحة</div>
 
-        <!-- القسم 3: أذكار وتحفيز -->
-        <div id="adhkar" class="section">
-            <div class="card">
-                <div class="card-title">دعاء تثبيت الحفظ</div>
-                <div class="dhikr-box">
-                    <div class="dhikr-title">اللهم اجعل القرآن ربيع قلبي</div>
-                    اللهم إني أستودعك ما قرأت وما حفظت، فردّه إليّ عند حاجتي إليه، إنك على كل شيء قدير.
-                </div>
-                <div class="dhikr-box">
-                    <div class="dhikr-title">تاج التسبيح</div>
-                    سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته (3 مرات).
-                </div>
-                <div class="dhikr-box">
-                    <div class="dhikr-title">قاعدة ذهبية في الحفظ</div>
-                    قليلٌ دائم خيرٌ من كثيرٍ منقطع، ومراجعة المحفوظ أهم من زيادة الجديد.
-                </div>
+            <div class="puzzle-grid" id="puzzleGrid"></div>
+
+            <div class="complete-msg" id="completeMsg">
+                مبارك إتمام جميع السور! جعلها الله حجة لكِ لا عليكِ وزادكِ نوراً وبركة.
+            </div>
+
+            <div class="nameplate" id="nameplate">
+                الحافظة لكتاب الله : ...
             </div>
         </div>
     </div>
@@ -421,123 +287,77 @@
             "المسد","الإخلاص","الفلق","الناس"
         ];
 
-        let completedSurahs = JSON.parse(localStorage.getItem('quran_surahs')) || [];
-        let logs = JSON.parse(localStorage.getItem('quran_logs')) || [];
+        let placed = JSON.parse(localStorage.getItem('plaque_placed')) || [];
 
-        // تهيئة الصفحة
-        window.onload = function() {
-            document.getElementById('studentName').value = localStorage.getItem('quran_student_name') || '';
-            populateSurahSelect();
-            renderSurahGrid();
-            renderLogs();
+        window.onload = function () {
+            const savedName = localStorage.getItem('plaque_name') || '';
+            document.getElementById('recipientName').value = savedName;
+            updateNameplate(savedName);
+            renderGrid();
             updateProgress();
         };
 
-        function saveName() {
-            localStorage.setItem('quran_student_name', document.getElementById('studentName').value);
+        function updateNameplate(name) {
+            const clean = name.trim();
+            document.getElementById('nameplate').textContent =
+                `الحافظة لكتاب الله : ${clean || '...'}`;
         }
 
-        function switchTab(tabId, btn) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
+        function saveData() {
+            const name = document.getElementById('recipientName').value;
+            localStorage.setItem('plaque_name', name);
+            localStorage.setItem('plaque_placed', JSON.stringify(placed));
+            updateNameplate(name);
         }
 
-        function populateSurahSelect() {
-            const select = document.getElementById('logSurah');
-            surahs.forEach((s, i) => {
-                const opt = document.createElement('option');
-                opt.value = s;
-                opt.textContent = `${i + 1}. سورة ${s}`;
-                select.appendChild(opt);
-            });
-        }
-
-        function renderSurahGrid() {
-            const grid = document.getElementById('surahGrid');
+        function renderGrid() {
+            const grid = document.getElementById('puzzleGrid');
             grid.innerHTML = '';
-            surahs.forEach((s, index) => {
-                const div = document.createElement('div');
-                div.className = 'surah-item' + (completedSurahs.includes(index) ? ' done' : '');
-                div.textContent = `${index + 1}. ${s}`;
-                div.onclick = () => toggleSurah(index);
-                grid.appendChild(div);
+            surahs.forEach((s, idx) => {
+                const isPlaced = placed.includes(idx);
+                const el = document.createElement('div');
+                el.className = 'piece' + (isPlaced ? ' placed' : '');
+                el.innerHTML = `<span class="num">${idx + 1}</span><span class="name">${s}</span>`;
+                el.onclick = () => togglePiece(idx);
+                grid.appendChild(el);
             });
         }
 
-        function toggleSurah(index) {
-            if (completedSurahs.includes(index)) {
-                completedSurahs = completedSurahs.filter(i => i !== index);
+        function togglePiece(idx) {
+            if (placed.includes(idx)) {
+                placed = placed.filter(i => i !== idx);
             } else {
-                completedSurahs.push(index);
+                placed.push(idx);
             }
-            localStorage.setItem('quran_surahs', JSON.stringify(completedSurahs));
-            renderSurahGrid();
+            saveData();
+            renderGrid();
             updateProgress();
         }
 
         function updateProgress() {
-            const count = completedSurahs.length;
-            const percent = Math.round((count / 114) * 100);
-            document.getElementById('progressText').textContent = `${count} / 114 سورة (${percent}%)`;
-            document.getElementById('progressBar').style.width = `${percent}%`;
+            const total = surahs.length;
+            const count = placed.length;
+            const pct = Math.round((count / total) * 100);
+            document.getElementById('counterText').textContent = `${count} / ${total} (${pct}%)`;
+            document.getElementById('barFill').style.width = `${pct}%`;
+            document.getElementById('completeMsg').style.display = count === total ? 'block' : 'none';
         }
 
-        function addLog() {
-            const type = document.getElementById('logType').value;
-            const surah = document.getElementById('logSurah').value;
-            const from = document.getElementById('fromAyah').value || '1';
-            const to = document.getElementById('toAyah').value || 'نهايتها';
-            const grade = document.getElementById('logGrade').value;
-            const date = new Date().toLocaleDateString('ar-DZ');
-
-            logs.unshift({ id: Date.now(), type, surah, from, to, grade, date });
-            localStorage.setItem('quran_logs', JSON.stringify(logs));
-            renderLogs();
-            
-            document.getElementById('fromAyah').value = '';
-            document.getElementById('toAyah').value = '';
+        function resetBoard() {
+            if (!confirm('هل تريدين مسح قطع السور المحددة؟')) return;
+            placed = [];
+            saveData();
+            renderGrid();
+            updateProgress();
         }
 
-        function renderLogs() {
-            const list = document.getElementById('logsList');
-            if (logs.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">لا يوجد سجل بعد، ابدئي بتسجيل وردك اليوم!</p>';
-                return;
-            }
-            list.innerHTML = logs.map(log => `
-                <div class="log-item">
-                    <div>
-                        <span class="log-badge ${log.type === 'مراجعة' ? 'rev' : ''}">${log.type}</span>
-                        <strong style="margin-right:5px;">سورة ${log.surah}</strong>
-                        <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
-                            من آية ${log.from} إلى ${log.to} • ${log.grade} (${log.date})
-                        </div>
-                    </div>
-                    <button class="delete-btn" onclick="deleteLog(${log.id})">×</button>
-                </div>
-            `).join('');
-        }
-
-        function deleteLog(id) {
-            logs = logs.filter(l => l.id !== id);
-            localStorage.setItem('quran_logs', JSON.stringify(logs));
-            renderLogs();
-        }
-
-        function copyReport() {
-            const name = document.getElementById('studentName').value || 'طالبة القرآن';
-            const count = completedSurahs.length;
-            const recent = logs.slice(0, 5).map(l => `- ${l.type}: سورة ${l.surah} (${l.from} - ${l.to}) [${l.grade}]`).join('\n');
-            
-            const report = `السلام عليكم معلمتي، هذا تقرير متابعة الحفظ الخاص بي:\n` +
-                           `الاسم: ${name}\n` +
-                           `إجمالي السور المحفوظة: ${count} من 114 سورة\n\n` +
-                           `آخر ما تم إنجازه:\n${recent || 'لم يُسجل ورد بعد'}`;
-
-            navigator.clipboard.writeText(report).then(() => {
-                alert('تم نسخ التقرير بنجاح! يمكنكِ لصقه وإرساله لمعلمتك الآن.');
+        function shareSummary() {
+            const name = document.getElementById('recipientName').value.trim() || 'حافظة القرآن';
+            const count = placed.length;
+            const pct = Math.round((count / surahs.length) * 100);
+            const text = `لوحة حافظة القرآن\nالاسم: ${name}\nالإنجاز: ${count} من 114 سورة (${pct}%)`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('تم نسخ ملخص الإنجاز بنجاح.');
             });
         }
     </script>
